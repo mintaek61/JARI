@@ -1,124 +1,95 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { siteMetadata } from '@/constants/site-metadata';
 
-interface HeaderProps {
-  activeSection: string;
-  onSectionChange: (section: string) => void;
-}
-
-export function Header({ activeSection, onSectionChange }: HeaderProps) {
+export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      onSectionChange(sectionId);
-      setIsMenuOpen(false); // 모바일 메뉴 닫기
-    }
-  };
+  const handleNavClick = () => setIsMenuOpen(false);
+
+  const isActive = (href: string) => pathname === href;
 
   const navigation = [
-    { name: 'Home', id: 'home' },
-    { name: 'About', id: 'about' },
-    { name: 'Service', id: 'services' },
-    { name: 'Project', id: 'portfolio' },
-    { name: 'Blog', id: 'blog' },
+    { name: 'posts', href: '/posts' },
+    { name: 'about', href: '/about' },
+    { name: 'projects', href: '/projects' },
+    { name: 'guestbook', href: '/guestbook' },
   ];
 
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* 로고 */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">R</span>
-            </div>
-            <span className="text-2xl font-bold text-gray-900">RPX</span>
-          </div>
+  const navLinkClass = (href: string) =>
+    `relative inline-block text-[17px] font-medium text-[#0F1010] transition-[transform] duration-300 ease-out
+     after:absolute after:left-0 after:bottom-[-2px] after:h-[2px] after:w-full after:bg-[#0F1010]
+     after:origin-bottom-right after:transition-transform after:duration-300 after:ease-out
+     md:hover:after:scale-x-100 md:hover:after:origin-bottom-left
+     ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}
+     max-md:text-[13px] max-md:after:scale-x-0`;
 
-          {/* 데스크톱 네비게이션 */}
-          <nav className="hidden md:flex space-x-8">
+  return (
+    <div className="fixed top-0 left-0 right-0 z-[100] flex justify-center w-full h-[60px] bg-white">
+      <header className="flex items-center justify-between w-full max-w-[750px]">
+        <Link
+          href="/"
+          className="w-8 h-8 md:w-10 md:h-10 bg-[#0F1010] rounded-full flex items-center justify-center flex-shrink-0"
+        >
+          <span className="text-white font-bold text-sm md:text-base">
+            {siteMetadata.author.name[0]}
+          </span>
+        </Link>
+
+        <nav className="hidden md:flex gap-[10px] items-center">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={handleNavClick}
+              className={navLinkClass(item.href)}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden text-[#0F1010]"
+          aria-label="메뉴"
+        >
+          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            {isMenuOpen ? (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
+        </button>
+      </header>
+
+      {isMenuOpen && (
+        <div
+          className="fixed top-[60px] left-0 right-0 z-[99] md:hidden bg-white border-t border-gray-200"
+          aria-hidden={!isMenuOpen}
+        >
+          <nav className="flex flex-col p-4 gap-1">
             {navigation.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-colors ${
-                  activeSection === item.id ? 'text-purple-900' : 'text-gray-700 hover:text-gray-900'
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={handleNavClick}
+                className={`px-4 py-3 text-[13px] font-medium rounded-md ${
+                  isActive(item.href) ? 'bg-gray-100 text-[#0F1010]' : 'text-[#0F1010] hover:bg-gray-50'
                 }`}
               >
                 {item.name}
-              </button>
+              </Link>
             ))}
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="bg-gray-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-800 transition-colors"
-            >
-              Contact Me
-            </button>
           </nav>
-
-          {/* 모바일 메뉴 버튼 */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-500"
-            >
-              <span className="sr-only">메뉴 열기</span>
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                {isMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
         </div>
-
-        {/* 모바일 네비게이션 */}
-        {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              {navigation.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                    activeSection === item.id ? 'text-purple-900 bg-purple-50' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="w-full bg-gray-900 text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 transition-colors mt-2"
-              >
-                Contact Me
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-    </header>
+      )}
+    </div>
   );
 }
 
