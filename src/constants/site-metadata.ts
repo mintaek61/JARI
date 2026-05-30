@@ -7,6 +7,11 @@ export const siteMetadata = {
   comments: {
     utterances: {
       repo: 'mintaek61/my-portfolio',
+      /** GitHub Issues 라벨 — 페이지 유형별 댓글 스레드 분리 */
+      labels: {
+        guestbook: 'guestbook',
+        post: 'post',
+      },
     },
   },
 

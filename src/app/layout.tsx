@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
-import { Header } from '@/components/Header'
+import { ScrollHeaderProvider } from '@/components/ScrollHeaderProvider'
+import { SiteHeader } from '@/components/SiteHeader'
 
 export const metadata: Metadata = {
   title: 'ohmintaek | Frontend Developer',
@@ -41,12 +42,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="mx-auto max-w-2xl px-6 py-8">
-            <Header />
-            <main className="mt-16">
-              {children}
-            </main>
-          </div>
+          <ScrollHeaderProvider>
+            <div className="mx-auto max-w-2xl px-6 py-8">
+              <SiteHeader />
+              <main className="mt-16">
+                {children}
+              </main>
+            </div>
+          </ScrollHeaderProvider>
         </ThemeProvider>
         <Analytics />
       </body>
