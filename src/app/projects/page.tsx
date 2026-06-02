@@ -39,7 +39,7 @@ export default function ProjectsPage() {
     <div className="space-y-12">
       {/* Page Header */}
       <section className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Projects</h1>
         <p className="text-muted-foreground">
           개인 프로젝트와 사이드 프로젝트들을 소개합니다.
         </p>

@@ -46,7 +46,7 @@ export default function RootLayout({
           <ScrollHeaderProvider>
             <div className="mx-auto max-w-2xl px-6 py-6">
               <SiteHeader />
-              <main className="mt-16">
+              <main className="mt-12">
                 {children}
               </main>
               <Footer />
