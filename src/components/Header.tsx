@@ -46,7 +46,7 @@ export function Header() {
         
         <button
           type="button"
-          className="relative h-9 w-9 rounded-full inline-flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          className="relative h-8 w-8 rounded-full border border-transparent inline-flex items-center justify-center text-muted-foreground transition-colors hover:border-border/70 hover:text-foreground"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         >
           <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
