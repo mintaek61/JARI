@@ -10,19 +10,6 @@ export default function GuestbookPage() {
         </p>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        ※ 이 방명록은 GitHub Issues 기반의{' '}
-        <a
-          href="https://utteranc.es"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-foreground transition-colors"
-        >
-          Utterances
-        </a>
-        를 사용합니다.
-      </p>
-
       <hr className="mt-6 border-border" />
 
       <div className="min-h-[300px]">

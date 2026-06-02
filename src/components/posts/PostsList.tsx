@@ -154,7 +154,7 @@ export function PostsList({ posts }: PostsListProps) {
                     {post.categories.map((category) => (
                       <span
                         key={`${post.slug}-${category}`}
-                        className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] leading-4 text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_1px_2px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.35)]"
+                        className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] leading-4 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                       >
                         {category}
                       </span>
