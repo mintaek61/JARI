@@ -44,7 +44,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollHeaderProvider>
-            <div className="mx-auto max-w-2xl px-6 py-8">
+            <div className="mx-auto max-w-2xl px-6 py-6">
               <SiteHeader />
               <main className="mt-16">
                 {children}

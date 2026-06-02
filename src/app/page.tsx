@@ -3,19 +3,41 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { ContactIconLink } from "@/components/ContactIconLink"
+import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/icons/SocialIcons"
+import { homeTechStackRows } from "@/constants/home-tech-stack"
+import { getGmailComposeUrl, siteMetadata } from "@/constants/site-metadata"
 import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
 
 const keywords = [
-  "React를 사랑하는",
   "사용자 경험을 중시하는",
-  "성장을 즐기는",
-  "디테일에 집착하는",
-  "끊임없이 배우는",
+  "지속적으로 성장중인",
+  "소통이 유연한",
+  "비즈니스 임팩트를 고민하는",
+  "AI 기반으로 자동화하는",
 ]
 const longestKeyword = keywords.reduce((longest, keyword) =>
   keyword.length > longest.length ? keyword : longest
 , "")
+
+const contactLinks = [
+  {
+    href: siteMetadata.author.social.github,
+    label: "GitHub",
+    icon: GithubIcon,
+  },
+  {
+    href: siteMetadata.author.social.linkedIn,
+    label: "LinkedIn",
+    icon: LinkedinIcon,
+  },
+  {
+    href: getGmailComposeUrl(siteMetadata.author.bio.email),
+    label: "Email",
+    icon: MailIcon,
+  },
+] as const
 
 export default function HomePage() {
   const [currentKeyword, setCurrentKeyword] = useState(0)
@@ -70,26 +92,31 @@ export default function HomePage() {
             <h1 className="text-3xl font-bold tracking-tight text-balance leading-snug">
               {"안녕하세요,"}
               <br />
-              <span className="relative inline-flex min-h-[1.5em] items-center">
-                <span className="invisible">{longestKeyword}</span>
-                <span className="absolute inset-0 inline-flex items-center">
-                  <span className="text-primary">{displayText || "\u00A0"}</span>
+              <span className="relative inline-flex min-h-[1.5em] items-center whitespace-nowrap">
+                <span className="invisible whitespace-nowrap">{longestKeyword}</span>
+                <span className="absolute inset-0 inline-flex items-center whitespace-nowrap">
+                  <span className="text-primary whitespace-nowrap">{displayText || "\u00A0"}</span>
                   <span className="animate-pulse ml-0.5 text-primary">|</span>
                 </span>
               </span>
               <br />
               {"프론트엔드 개발자 오민택입니다."}
             </h1>
-            <p
+            <div
               className={cn(
-                "mt-6 text-muted-foreground leading-relaxed text-pretty transition-all duration-700 delay-200",
+                "mt-6 space-y-4 transition-all duration-700 delay-200",
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
-              사용자 경험을 중시하는 웹 개발자입니다.
-              깔끔한 코드와 직관적인 인터페이스를 만드는 것을 좋아합니다.
-              React, TypeScript, Next.js를 주로 사용합니다.
-            </p>
+              <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                Contact
+              </h2>
+              <div className="flex flex-wrap items-center gap-3 overflow-visible pb-1">
+                {contactLinks.map((link) => (
+                  <ContactIconLink key={link.label} {...link} />
+                ))}
+              </div>
+            </div>
           </div>
 
           <Image
@@ -140,55 +167,23 @@ export default function HomePage() {
       {/* Tech Stack */}
       <section 
         className={cn(
-          "space-y-4 transition-all duration-700 delay-500",
+          "space-y-4 transition-all duration-700 delay-400",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         )}
       >
         <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Tech Stack</h2>
-        <div className="flex flex-wrap gap-2">
-          {["React", "TypeScript", "Next.js", "Tailwind CSS", "Node.js"].map((tech, index) => (
-            <span 
-              key={tech}
-              className="px-3 py-1 text-sm rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors cursor-default"
-              style={{ animationDelay: `${600 + index * 100}ms` }}
-            >
-              {tech}
-            </span>
+        <div className="flex flex-col gap-3">
+          {homeTechStackRows.map((row) => (
+            <ul key={row[0]} className="flex flex-wrap gap-2">
+              {row.map((tech) => (
+                <li key={tech}>
+                  <span className="inline-block px-3 py-1 text-sm rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
+                    {tech}
+                  </span>
+                </li>
+              ))}
+            </ul>
           ))}
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section 
-        className={cn(
-          "space-y-4 transition-all duration-700 delay-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )}
-      >
-        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Contact</h2>
-        <div className="flex flex-wrap gap-4 text-sm">
-          <a 
-            href="https://github.com" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
-          >
-            GitHub
-          </a>
-          <a 
-            href="https://linkedin.com" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a 
-            href="mailto:contact@example.com"
-            className="text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
-          >
-            Email
-          </a>
         </div>
       </section>
     </div>
