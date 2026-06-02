@@ -4,6 +4,7 @@ import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { ScrollHeaderProvider } from '@/components/ScrollHeaderProvider'
 import { SiteHeader } from '@/components/SiteHeader'
+import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'ohmintaek | Frontend Developer',
@@ -48,6 +49,7 @@ export default function RootLayout({
               <main className="mt-16">
                 {children}
               </main>
+              <Footer />
             </div>
           </ScrollHeaderProvider>
         </ThemeProvider>

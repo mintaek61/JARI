@@ -20,9 +20,9 @@ export function Header() {
     <header className="flex items-center justify-between">
       <Link 
         href="/" 
-        className="text-lg font-semibold tracking-tight text-foreground hover:text-foreground/80 transition-colors"
+        className="text-lg font-bold tracking-tight text-foreground hover:text-foreground/80 transition-colors"
       >
-        ohmintaek
+        mintaek.dev
       </Link>
       
       <nav className="flex items-center gap-6">
