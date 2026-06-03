@@ -79,15 +79,15 @@ export default function HomePage() {
   }, [displayText, isTyping, currentKeyword])
 
   return (
-    <div className="space-y-16">
+    <div className="home-page space-y-14">
       {/* Hero Section */}
       <section 
         className={cn(
-          "space-y-6 transition-all duration-700",
+          "space-y-5.5 transition-all duration-700",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         )}
       >
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-5.5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex-1">
             <h1 className="text-3xl font-bold tracking-tight text-balance leading-snug">
               {"안녕하세요,"}
@@ -104,7 +104,7 @@ export default function HomePage() {
             </h1>
             <div
               className={cn(
-                "mt-6 space-y-4 transition-all duration-700 delay-200",
+                "mt-5.5 space-y-3.5 transition-all duration-700 delay-200",
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
@@ -124,9 +124,9 @@ export default function HomePage() {
             alt="오민택 프로필 사진"
             width={200}
             height={200}
-            sizes="(max-width: 640px) 140px, 200px"
+            sizes="(max-width: 640px) 190px, 200px"
             quality={95}
-            className="h-[200px] w-[200px] rounded-full object-cover object-center shrink-0"
+            className="h-[190px] w-[190px] sm:h-[200px] sm:w-[200px] rounded-full object-cover object-center shrink-0"
             priority
           />
         </div>
@@ -135,11 +135,11 @@ export default function HomePage() {
       {/* Quick Links */}
       <section 
         className={cn(
-          "space-y-6 transition-all duration-700 delay-300",
+          "space-y-5.5 transition-all duration-700 delay-300",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         )}
       >
-        <div className="grid gap-4">
+        <div className="grid gap-3.5">
           {[
             { href: "/posts", title: "Posts", desc: "개발 관련 글과 경험을 공유합니다" },
             { href: "/projects", title: "Projects", desc: "개인 프로젝트와 작업물을 소개합니다" },
@@ -149,7 +149,7 @@ export default function HomePage() {
               key={link.href}
               href={link.href} 
               className={cn(
-                "group flex items-center justify-between py-4 border-b border-border hover:border-foreground transition-all duration-300",
+                "group flex items-center justify-between py-[15px] border-b border-border hover:border-foreground transition-all duration-300",
                 "hover:pl-2"
               )}
               style={{ transitionDelay: `${400 + index * 100}ms` }}
@@ -167,12 +167,12 @@ export default function HomePage() {
       {/* Tech Stack */}
       <section 
         className={cn(
-          "space-y-4 transition-all duration-700 delay-400",
+          "space-y-3.5 transition-all duration-700 delay-400",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         )}
       >
         <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Tech Stack</h2>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-[11px]">
           {homeTechStackRows.map((row) => (
             <ul key={row[0]} className="flex flex-wrap gap-2">
               {row.map((tech) => (

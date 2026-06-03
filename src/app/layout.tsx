@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" suppressHydrationWarning>
-      <body className="font-sans antialiased">
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -44,11 +44,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollHeaderProvider>
-            <div className="mx-auto max-w-2xl px-6 py-6">
+            <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-6 py-6">
               <SiteHeader />
-              <main className="mt-12">
-                {children}
-              </main>
+              <main className="mt-12 flex-1">{children}</main>
               <Footer />
             </div>
           </ScrollHeaderProvider>

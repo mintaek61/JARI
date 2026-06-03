@@ -99,7 +99,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
       <PostNavigator olderPost={olderPost} newerPost={newerPost} />
 
-      <section className="space-y-6 pt-10">
+      <section className="space-y-6 pt-8">
         <h2 className="text-lg font-semibold tracking-tight">댓글</h2>
         <Utterances label="post" />
       </section>
