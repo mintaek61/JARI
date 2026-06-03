@@ -228,12 +228,40 @@
     @apply overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm;
   }
 
-  .post-content code {
+  .post-content :not(pre) > code {
     @apply rounded bg-muted px-1.5 py-0.5 text-sm font-mono text-foreground;
   }
 
-  .post-content pre code {
-    @apply bg-transparent p-0;
+  .post-content [data-rehype-pretty-code-figure] {
+    @apply my-6;
+  }
+
+  .post-content [data-rehype-pretty-code-figure] pre {
+    @apply overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm;
+  }
+
+  .post-content [data-rehype-pretty-code-figure] code {
+    @apply bg-transparent p-0 font-mono text-[0.8125rem] leading-relaxed;
+  }
+
+  .post-content [data-rehype-pretty-code-figure] [data-line-numbers] {
+    @apply border-0 bg-transparent p-0;
+  }
+
+  /* rehype-pretty-code + Shiki: 토큰별 --shiki-light / --shiki-dark 변수 적용 */
+  .post-content
+    [data-rehype-pretty-code-figure]
+    code[data-theme]
+    span[style*='--shiki-light'] {
+    color: var(--shiki-light);
+  }
+
+  .dark
+    .post-content
+    [data-rehype-pretty-code-figure]
+    code[data-theme]
+    span[style*='--shiki-light'] {
+    color: var(--shiki-dark);
   }
 
   .post-content table {

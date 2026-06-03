@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Utterances } from '@/components/Utterances';
 import { MarkdownContent } from '@/components/posts/MarkdownContent';
+import { PostCategoryBadge } from '@/components/posts/PostCategoryBadge';
 import { PostNavigator } from '@/components/posts/PostNavigator';
 import { PostTableOfContentsAside } from '@/components/posts/PostTableOfContentsAside';
 import { TableOfContents } from '@/components/posts/TableOfContents';
@@ -74,11 +75,17 @@ export default async function PostPage({ params }: PostPageProps) {
           )}
           {post.frontmatter.title}
         </h1>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
           <time dateTime={post.frontmatter.date}>{post.frontmatter.displayDate}</time>
           {post.frontmatter.author && <span>{post.frontmatter.author}</span>}
-          {post.categories.length > 0 && <span>{post.categories.join(' · ')}</span>}
         </div>
+        {post.categories.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {post.categories.map((category) => (
+              <PostCategoryBadge key={category}>{category}</PostCategoryBadge>
+            ))}
+          </div>
+        )}
       </header>
 
       {showToc && headings.length > 0 && (
@@ -92,7 +99,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
       <PostNavigator olderPost={olderPost} newerPost={newerPost} />
 
-      <section className="space-y-6 border-t border-border pt-10">
+      <section className="space-y-6 pt-10">
         <h2 className="text-lg font-semibold tracking-tight">댓글</h2>
         <Utterances label="post" />
       </section>

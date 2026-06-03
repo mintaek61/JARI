@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { PostCategoryBadge } from '@/components/posts/PostCategoryBadge';
 import type { Post } from '@/types/post';
 
 type PostsListProps = {
@@ -136,13 +137,11 @@ export function PostsList({ posts }: PostsListProps) {
         {visiblePosts.map((post) => (
           <article key={post.slug} className="group space-y-2">
             <Link href={`/posts/${post.slug}`} className="block space-y-2">
-              <h2 className="text-lg font-medium text-foreground group-hover:underline underline-offset-4">
-                {post.frontmatter.emoji && (
-                  <span className="mr-2" aria-hidden>
-                    {post.frontmatter.emoji}
-                  </span>
-                )}
-                {post.frontmatter.title}
+              <h2 className="text-lg font-medium text-foreground">
+                <span className="underline-offset-4 decoration-muted-foreground/40 group-hover:underline">
+                  {post.frontmatter.emoji ? `${post.frontmatter.emoji}\u00A0` : ''}
+                  {post.frontmatter.title}
+                </span>
               </h2>
               <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2">
                 {post.excerpt}
@@ -152,12 +151,9 @@ export function PostsList({ posts }: PostsListProps) {
                 {post.categories.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5">
                     {post.categories.map((category) => (
-                      <span
-                        key={`${post.slug}-${category}`}
-                        className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] leading-4 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-                      >
+                      <PostCategoryBadge key={`${post.slug}-${category}`}>
                         {category}
-                      </span>
+                      </PostCategoryBadge>
                     ))}
                   </div>
                 )}

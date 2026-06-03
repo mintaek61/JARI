@@ -1,20 +1,16 @@
-import ReactMarkdown from 'react-markdown';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
+import { renderMarkdownToHtml } from '@/lib/render-markdown';
 
 type MarkdownContentProps = {
   content: string;
 };
 
-export function MarkdownContent({ content }: MarkdownContentProps) {
+export async function MarkdownContent({ content }: MarkdownContentProps) {
+  const html = await renderMarkdownToHtml(content);
+
   return (
-    <div className="post-content">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug]}
-      >
-        {content}
-      </ReactMarkdown>
-    </div>
+    <div
+      className="post-content"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 }
