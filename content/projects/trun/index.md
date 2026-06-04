@@ -2,7 +2,8 @@
 title: Trun
 startDate: '2025-11-22'
 endDate: '2026-01-07'
-description: 소규모 러닝 모임 탐색 웹 서비스. 인증 흐름 표준화, API 레이어 통일, 공통 에러 처리 등 팀 협업 DX 개선에 집중했습니다.
+description: |
+  소규모, 비정기 러닝 모임을 만들고 싶은 운영자와 20~40대 러닝 메이트를 찾는 사용자를 위한 러닝 모임 탐색 서비스와 비정기 러닝 모임을 직관적으로 탐색하고 참여할 수 있는 플랫폼
 techStack: Next.js, React, TypeScript, TanStack Query, Zustand, Tailwind CSS
 github: https://github.com/codeit-fesi12-4/trun
 demo: https://trun-project.vercel.app/

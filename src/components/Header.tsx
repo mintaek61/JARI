@@ -15,12 +15,12 @@ const navItems = [
 export function Header() {
   const pathname = usePathname()
   const { theme, setTheme } = useTheme()
-
   return (
     <header className="flex items-center justify-between">
-      <Link 
-        href="/" 
-        className="text-lg font-bold tracking-tight text-foreground hover:text-foreground/80 transition-colors"
+      <Link
+        href="/"
+        aria-label="홈으로 이동"
+        className="relative inline-block text-lg font-bold tracking-tight text-foreground after:absolute after:left-0 after:top-full after:mt-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-muted-foreground/50 after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
       >
         mintaek.dev
       </Link>

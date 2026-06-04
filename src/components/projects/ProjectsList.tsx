@@ -43,7 +43,9 @@ export function ProjectsList({ projects }: ProjectsListProps) {
                   {displayPeriod ?? displayEndDate}
                 </time>
               </div>
-              <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                {description}
+              </p>
             </div>
 
             {techStack.length > 0 && (

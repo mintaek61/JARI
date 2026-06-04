@@ -2,7 +2,9 @@
 title: 프로젝트 제목
 startDate: '2026-01-01'
 endDate: '2026-03-01'
-description: 한두 문장으로 프로젝트를 소개합니다. 비워 두면 본문에서 요약을 만듭니다.
+description: |
+  첫 줄 설명 (줄바꿈은 | 아래에서 Enter로 구분)
+  둘째 줄 설명
 techStack: React, TypeScript, Next.js
 github: https://github.com/mintaek61/example
 demo:

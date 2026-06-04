@@ -2,7 +2,8 @@
 title: On&Off
 startDate: '2025-01-29'
 endDate: '2025-07-18'
-description: 건설 현장 출퇴근을 디지털화한 근태 관리 서비스. 50~60대 사용자 접근성과 근태·정산 데이터 정확성·운영 효율 개선에 집중했습니다.
+description: |
+  건설 현장에서 직원 출퇴근과 근태, 급여 정산을 매번 관리하기 어려운 건설사를 위한 근태 관리 서비스와 지인 건설사의 실제 요구사항을 반영해 제작해 현장에 적용한 플랫폼
 techStack: React, TypeScript, Zustand, Tailwind CSS, Firebase, Storybook
 github: https://github.com/kwonsuhyuk/OnAndOff
 demo: https://onoffatt.site/
