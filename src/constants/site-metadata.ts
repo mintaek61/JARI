@@ -7,6 +7,11 @@ export const siteMetadata = {
   comments: {
     utterances: {
       repo: 'mintaek61/my-portfolio',
+      /** GitHub Issues 라벨 — 페이지 유형별 댓글 스레드 분리 */
+      labels: {
+        guestbook: 'guestbook',
+        post: 'post',
+      },
     },
   },
 
@@ -15,7 +20,7 @@ export const siteMetadata = {
     nickname: '민택',
     stack: ['Frontend', 'React', 'TypeScript', 'Next.js'],
     bio: {
-      email: 'your-email@example.com',
+      email: 'omt610@gmail.com',
       residence: 'Seoul, South Korea',
       intro: [
         '사용자 중심의 직관적인 인터페이스를 설계하고 구현합니다.',
@@ -24,8 +29,8 @@ export const siteMetadata = {
       ],
     },
     social: {
-      github: 'https://github.com',
-      linkedIn: '',
+      github: 'https://github.com/mintaek61',
+      linkedIn: 'https://www.linkedin.com/in/ohmintaek99/',
       resume: '',
     },
     dropdown: {
@@ -104,3 +109,8 @@ export type SiteMetadata = typeof siteMetadata;
 export type Timestamp = (typeof siteMetadata.timestamps)[number];
 export type Project = (typeof siteMetadata.playground.projects)[number];
 export type Author = typeof siteMetadata.author;
+
+/** OS 기본 메일 앱 대신 Gmail 웹 작성 화면으로 연결 */
+export function getGmailComposeUrl(email: string) {
+  return `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(email)}`;
+}

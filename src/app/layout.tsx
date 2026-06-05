@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
-import { Header } from '@/components/Header'
+import { ScrollHeaderProvider } from '@/components/ScrollHeaderProvider'
+import { SiteHeader } from '@/components/SiteHeader'
+import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'ohmintaek | Frontend Developer',
@@ -34,19 +36,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" suppressHydrationWarning>
-      <body className="font-sans antialiased">
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="mx-auto max-w-2xl px-6 py-8">
-            <Header />
-            <main className="mt-16">
-              {children}
-            </main>
-          </div>
+          <ScrollHeaderProvider>
+            <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-6 py-6">
+              <SiteHeader />
+              <main className="mt-12 flex-1">{children}</main>
+              <Footer />
+            </div>
+          </ScrollHeaderProvider>
         </ThemeProvider>
         <Analytics />
       </body>
