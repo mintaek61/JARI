@@ -39,8 +39,8 @@ export default function RootLayout({
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <ScrollHeaderProvider>
