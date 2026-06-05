@@ -2,7 +2,7 @@ import { getAllProjects } from '@/lib/projects';
 import { ProjectsList } from '@/components/projects/ProjectsList';
 
 export const metadata = {
-  title: 'Projects | ohmintaek',
+  title: 'projects',
   description: '개인 프로젝트와 사이드 프로젝트를 소개합니다.',
 };
 

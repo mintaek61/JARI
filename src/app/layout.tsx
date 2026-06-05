@@ -7,7 +7,10 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'ohmintaek | Frontend Developer',
+  title: {
+    default: 'mintaek.dev',
+    template: 'mintaek.dev | %s',
+  },
   description: 'Frontend Developer Portfolio - Blog, Projects, Guestbook',
   generator: 'v0.app',
   icons: {

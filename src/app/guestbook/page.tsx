@@ -1,5 +1,10 @@
 import { Utterances } from '@/components/Utterances';
 
+export const metadata = {
+  title: 'guestbook',
+  description: '방문자 여러분의 메시지를 남겨주세요.',
+};
+
 export default function GuestbookPage() {
   return (
     <section className="space-y-4">

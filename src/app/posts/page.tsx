@@ -2,7 +2,7 @@ import { getAllPosts } from '@/lib/posts';
 import { PostsList } from '@/components/posts/PostsList';
 
 export const metadata = {
-  title: 'Posts | ohmintaek',
+  title: 'posts',
   description: '개발 관련 글과 경험을 공유합니다.',
 };
 

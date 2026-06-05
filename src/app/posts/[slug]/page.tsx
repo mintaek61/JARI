@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   }
 
   return {
-    title: `${post.frontmatter.title} | ohmintaek`,
+    title: post.frontmatter.title,
     description: post.excerpt,
   };
 }
