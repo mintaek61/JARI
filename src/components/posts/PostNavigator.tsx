@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { Post } from '@/types/post';
+import type { Post } from '@/types/post.type';
 
 type PostNavigatorProps = {
   /** 목록 기준 더 예전에 작성된 글 (날짜가 이전) */

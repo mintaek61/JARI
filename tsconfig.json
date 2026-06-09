@@ -25,6 +25,12 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@/types/post.type": [
+        "./src/types/post.type.ts"
+      ],
+      "@/types/project.type": [
+        "./src/types/project.type.ts"
       ]
     }
   },

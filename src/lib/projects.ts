@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { Project, ProjectFrontmatter, ProjectLinks } from '@/types/project';
+import type { Project, ProjectFrontmatter, ProjectLinks } from '@/types/project.type';
 import { resolveProjectThumbnail } from '@/lib/project-images';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content/projects');

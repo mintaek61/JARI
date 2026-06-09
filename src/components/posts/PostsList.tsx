@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { PostCategoryBadge } from '@/components/posts/PostCategoryBadge';
-import type { Post } from '@/types/post';
+import type { Post } from '@/types/post.type';
 
 type PostsListProps = {
   posts: Post[];
@@ -76,8 +76,7 @@ export function PostsList({ posts }: PostsListProps) {
   if (posts.length === 0) {
     return (
       <p className="text-muted-foreground text-sm leading-relaxed">
-        아직 게시된 글이 없습니다. <code className="text-foreground">content/글-slug/index.md</code>{' '}
-        경로에 마크다운 파일을 추가해 주세요.
+        아직 게시된 글이 없습니다. 마크다운 파일을 추가해 주세요.
       </p>
     );
   }

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { Post, PostFrontmatter } from '@/types/post';
+import type { Post, PostFrontmatter } from '@/types/post.type';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 

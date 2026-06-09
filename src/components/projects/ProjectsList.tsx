@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
-import type { Project } from '@/types/project';
+import type { Project } from '@/types/project.type';
 
 type ProjectsListProps = {
   projects: Project[];
