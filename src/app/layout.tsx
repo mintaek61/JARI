@@ -13,10 +13,6 @@ export const metadata: Metadata = {
   },
   description: 'Frontend Developer Portfolio - Blog, Projects, Guestbook',
   generator: 'v0.app',
-  icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
-  },
 }
 
 export default function RootLayout({
