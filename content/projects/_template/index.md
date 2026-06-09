@@ -2,6 +2,7 @@
 title: 프로젝트 제목
 startDate: '2026-01-01'
 endDate: '2026-03-01'
+thumbnail: ./thumbnail.png
 description: |
   첫 줄 설명 (줄바꿈은 | 아래에서 Enter로 구분)
   둘째 줄 설명

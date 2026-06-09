@@ -25,7 +25,7 @@ export function ProjectsList({ projects }: ProjectsListProps) {
   return (
     <div className="space-y-8">
       {projects.map((project) => {
-        const { title, description, techStack, displayEndDate, displayPeriod, links } =
+        const { title, description, techStack, displayEndDate, displayPeriod, links, thumbnailUrl } =
           project.frontmatter;
 
         return (
@@ -43,6 +43,13 @@ export function ProjectsList({ projects }: ProjectsListProps) {
                   {displayPeriod ?? displayEndDate}
                 </time>
               </div>
+              {thumbnailUrl && (
+                <img
+                  src={thumbnailUrl}
+                  alt=""
+                  className="block h-auto w-full max-w-full rounded-lg border border-border"
+                />
+              )}
               <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
                 {description}
               </p>

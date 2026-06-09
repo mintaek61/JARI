@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import type { Project, ProjectFrontmatter, ProjectLinks } from '@/types/project';
+import { resolveProjectThumbnail } from '@/lib/project-images';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content/projects');
 
@@ -79,6 +80,10 @@ function mapFrontmatter(
     typeof data.description === 'string' && data.description.trim()
       ? data.description.trim()
       : createExcerpt(content);
+  const thumbnail =
+    typeof data.thumbnail === 'string' && data.thumbnail.trim()
+      ? data.thumbnail.trim()
+      : undefined;
 
   const hasValidStartDate =
     startDate !== undefined && !Number.isNaN(new Date(startDate).getTime());
@@ -98,6 +103,8 @@ function mapFrontmatter(
     techStack: parseStringList(data.techStack),
     links: parseLinks(data),
     draft: data.draft === true,
+    thumbnail,
+    thumbnailUrl: resolveProjectThumbnail(slug, thumbnail),
     order:
       typeof data.order === 'number'
         ? data.order
