@@ -7,6 +7,8 @@ tags: react typescript
 categories: Dev React
 ---
 
+![React + TypeScript](./react-and-typescript.png)
+
 프론트엔드 작업하면서 반복해서 쓰는 **React + TypeScript** 패턴을 짧게 정리했습니다.
 
 ## Props 타입은 interface vs type

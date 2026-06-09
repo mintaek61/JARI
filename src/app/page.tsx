@@ -120,7 +120,7 @@ export default function HomePage() {
           </div>
 
           <Image
-            src="/images/portfolio-profile-image.png"
+            src="/main-profile.png"
             alt="오민택 프로필 사진"
             width={200}
             height={200}

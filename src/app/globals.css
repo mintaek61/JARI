@@ -288,6 +288,10 @@
   }
 
   .post-content img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
     @apply my-6 rounded-lg border border-border;
   }
 

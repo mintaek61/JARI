@@ -9,6 +9,7 @@ import { PostNavigator } from '@/components/posts/PostNavigator';
 import { PostTableOfContentsAside } from '@/components/posts/PostTableOfContentsAside';
 import { TableOfContents } from '@/components/posts/TableOfContents';
 import { getAllPosts, getPostBySlug } from '@/lib/posts';
+import { rewritePostAssetPaths } from '@/lib/post-images';
 import { preparePostContent } from '@/lib/toc';
 import { POST_CONTENT_START_ID } from '@/constants/post-layout';
 
@@ -42,7 +43,8 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound();
   }
 
-  const { content, showToc, headings } = preparePostContent(post.content);
+  const { content: rawContent, showToc, headings } = preparePostContent(post.content);
+  const content = rewritePostAssetPaths(rawContent, slug);
   const posts = getAllPosts();
   const currentIndex = posts.findIndex((item) => item.slug === slug);
   const olderPost =
