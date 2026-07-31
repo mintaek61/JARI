@@ -1,5 +1,5 @@
 {
-  "name": "my-portfolio",
+  "name": "mintaek-devlog",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,10 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.7.0",
-    "@supabase/supabase-js": "^2.57.4",
-    "@tanstack/react-query": "^5.89.0",
-    "@tanstack/react-query-devtools": "^5.89.0",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "github-slugger": "^2.0.0",
